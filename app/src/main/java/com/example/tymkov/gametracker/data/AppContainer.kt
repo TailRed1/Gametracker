@@ -9,6 +9,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import com.example.tymkov.gametracker.data.local.MIGRATION_1_2
 
 class AppContainer(
     context: Context
@@ -19,9 +20,8 @@ class AppContainer(
             context = context.applicationContext,
             name = "game_tracker.db"
         )
-            .setDriver(
-                AndroidSQLiteDriver()
-            )
+            .setDriver(AndroidSQLiteDriver())
+            .addMigrations(MIGRATION_1_2)
             .build()
 
     private val json = Json {

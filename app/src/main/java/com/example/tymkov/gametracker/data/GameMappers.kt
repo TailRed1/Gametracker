@@ -1,8 +1,8 @@
 package com.example.tymkov.gametracker.data
 
 import com.example.tymkov.gametracker.data.local.GameEntity
-import com.example.tymkov.gametracker.model.Game
 import com.example.tymkov.gametracker.data.remote.dto.GameDto
+import com.example.tymkov.gametracker.model.Game
 
 fun GameEntity.toGame(): Game =
     Game(
@@ -10,7 +10,8 @@ fun GameEntity.toGame(): Game =
         title = title,
         genre = genre,
         description = description,
-        isCompleted = isCompleted
+        isCompleted = isCompleted,
+        thumbnailUrl = thumbnailUrl
     )
 
 fun Game.toEntity(): GameEntity =
@@ -19,7 +20,8 @@ fun Game.toEntity(): GameEntity =
         title = title,
         genre = genre,
         description = description,
-        isCompleted = isCompleted
+        isCompleted = isCompleted,
+        thumbnailUrl = thumbnailUrl
     )
 
 fun GameDto.toGame(): Game =
@@ -28,5 +30,6 @@ fun GameDto.toGame(): Game =
         title = title,
         genre = genre,
         description = shortDescription,
-        isCompleted = false
+        isCompleted = false,
+        thumbnailUrl = thumbnail
     )

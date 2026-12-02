@@ -5,5 +5,6 @@ data class Game(
     val title: String,
     val genre: String,
     val description: String?,
-    val isCompleted: Boolean
+    val isCompleted: Boolean,
+    val thumbnailUrl: String? = null
 )

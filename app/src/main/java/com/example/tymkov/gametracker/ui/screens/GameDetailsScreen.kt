@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.tymkov.gametracker.R
 import com.example.tymkov.gametracker.model.Game
-import androidx.compose.foundation.layout.safeDrawingPadding
+import com.example.tymkov.gametracker.ui.components.GameImageDemo
 
 @Composable
 fun GameDetailsScreen(
@@ -28,7 +31,6 @@ fun GameDetailsScreen(
 ) {
 
     if (game == null) {
-
         Box(
             modifier = modifier
                 .fillMaxSize()
@@ -39,7 +41,6 @@ fun GameDetailsScreen(
                 text = stringResource(R.string.game_not_found)
             )
         }
-
         return
     }
 
@@ -47,13 +48,12 @@ fun GameDetailsScreen(
         modifier = modifier
             .fillMaxSize()
             .safeDrawingPadding()
+            .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
 
-        TextButton(
-            onClick = onBack
-        ) {
+        TextButton(onClick = onBack) {
             Text(
                 text = stringResource(R.string.back)
             )
@@ -70,9 +70,7 @@ fun GameDetailsScreen(
         )
 
         game.description?.let { description ->
-            Text(
-                text = description
-            )
+            Text(text = description)
         }
 
         Text(
@@ -83,9 +81,7 @@ fun GameDetailsScreen(
             }
         )
 
-        Button(
-            onClick = onToggleCompleted
-        ) {
+        Button(onClick = onToggleCompleted) {
             Text(
                 text = if (game.isCompleted) {
                     stringResource(R.string.mark_not_completed)
@@ -94,5 +90,10 @@ fun GameDetailsScreen(
                 }
             )
         }
+
+        GameImageDemo(
+            imageUrl = game.thumbnailUrl,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }

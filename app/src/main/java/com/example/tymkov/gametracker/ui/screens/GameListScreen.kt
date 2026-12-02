@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.tymkov.gametracker.R
 import com.example.tymkov.gametracker.model.Game
+import com.example.tymkov.gametracker.ui.components.BackgroundWorkDemo
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,6 +87,10 @@ fun GameListScreen(
                         }
                     }
                 }
+            )
+
+            BackgroundWorkDemo(
+                modifier = Modifier.fillMaxWidth()
             )
 
             Button(

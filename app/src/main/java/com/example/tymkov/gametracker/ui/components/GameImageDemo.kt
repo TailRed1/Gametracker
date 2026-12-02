@@ -95,7 +95,7 @@ fun GameImageDemo(
             modifier = Modifier
                 .width(180.dp)
                 .height(260.dp),
-            contentScale = ContentScale.Fit
+            contentScale = ContentScale.Crop
         )
     }
 }
